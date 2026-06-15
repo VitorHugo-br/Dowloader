@@ -52,17 +52,33 @@ function setProgress(percent, message) {
     progressFill.style.width = `${percent}%`;
 }
 
-function setResult(message, isError = false) {
+let toastTimeout = null;
+
+function setResult(message, isError = false, autoHide = true) {
     downloadResult.classList.remove('hidden');
     downloadResult.textContent = message;
     downloadResult.classList.toggle('error', isError);
     downloadResult.classList.toggle('success', !isError);
+
+    if (toastTimeout) {
+        clearTimeout(toastTimeout);
+    }
+
+    if (autoHide) {
+        toastTimeout = setTimeout(() => {
+            clearResult();
+        }, 4500);
+    }
 }
 
 function clearResult() {
     downloadResult.classList.add('hidden');
     downloadResult.textContent = '';
     downloadResult.classList.remove('error', 'success');
+    if (toastTimeout) {
+        clearTimeout(toastTimeout);
+        toastTimeout = null;
+    }
 }
 
 async function pollProgress(taskId) {

@@ -16,12 +16,6 @@
             </div>
         </div>
 
-        {% if success %}
-            <div class="message success">{{ message }}</div>
-        {% elif error %}
-            <div class="message error">{{ error }}</div>
-        {% endif %}
-
         <form id="download-form" method="post">
             {% csrf_token %}
             <label for="url">URL da música</label>
@@ -40,7 +34,7 @@
             </div>
         </div>
 
-        <div id="download-result" class="message hidden"></div>
+        <div id="download-result" class="message toast {% if success or error %}{% else %}hidden{% endif %} {% if success %}success{% elif error %}error{% endif %}">{% if success %}{{ message }}{% elif error %}{{ error }}{% endif %}</div>
 
         <section class="download-history">
             <h2>Histórico de downloads</h2>

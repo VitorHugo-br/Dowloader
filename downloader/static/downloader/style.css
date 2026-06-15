@@ -256,6 +256,58 @@ body.dark-mode .error {
     color: #ffd3d3;
 }
 
+.toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    z-index: 1100;
+    width: min(100%, 420px);
+    padding: 16px 20px;
+    border-radius: 16px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(8px);
+    transition: opacity .25s ease, transform .25s ease;
+    opacity: 1;
+    margin: 0;
+}
+
+.toast.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(40px);
+}
+
+.toast.success {
+    background: rgba(230, 255, 237, 0.98);
+    border: 1px solid #7fefaa;
+    color: #1a7f2d;
+}
+
+.toast.error {
+    background: rgba(255, 230, 230, 0.98);
+    border: 1px solid #ef7a7a;
+    color: #8a1212;
+}
+
+body.dark-mode .toast.success {
+    background: rgba(35, 79, 47, 0.95);
+    border-color: #4c9f6c;
+    color: #d9f0d8;
+}
+
+body.dark-mode .toast.error {
+    background: rgba(75, 24, 24, 0.95);
+    border-color: #9b4f4f;
+    color: #ffd3d3;
+}
+
+.message {
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
 .help {
     color: #666;
     font-size: 0.95rem;
