@@ -1,0 +1,545 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e0f6ff 0%, #b3e5fc 25%, #81d4fa 50%, #4fc3f7 75%, #29b6f6 100%);
+    background-attachment: fixed;
+    background-size: 400% 400%;
+    animation: oceanWave 15s ease infinite;
+    color: #333;
+    padding: 24px;
+    transition: background .3s ease, color .3s ease;
+    min-height: 100vh;
+}
+
+body.dark-mode {
+    background: radial-gradient(ellipse at 20% 50%, #1a0033 0%, #0d001a 15%, #000000 30%), 
+                radial-gradient(ellipse at 80% 80%, #330033 0%, #1a001a 20%, #000000 40%),
+                linear-gradient(180deg, #0a0015 0%, #000000 50%, #001a33 100%);
+    background-attachment: fixed;
+    background-size: 400% 400%;
+    animation: galaxyPulse 20s ease-in-out infinite;
+    color: #eee;
+    position: relative;
+}
+
+body.dark-mode::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    background: #fff;
+    box-shadow: 
+        80px 100px #fff, 200px 150px #eee, 300px 200px #fff, 420px 120px #ddd,
+        150px 300px #ddd, 400px 100px #fff, 450px 250px #eee, 550px 180px #fff,
+        50px 400px #fff, 350px 350px #ddd, 500px 50px #fff, 620px 280px #eee,
+        80px 200px #eee, 250px 80px #fff, 120px 450px #ddd, 680px 350px #fff,
+        420px 320px #fff, 180px 120px #eee, 380px 420px #fff, 750px 120px #ddd,
+        60px 300px #ddd, 320px 60px #fff, 480px 150px #eee, 850px 400px #fff,
+        140px 380px #fff, 360px 140px #ddd, 220px 420px #fff, 900px 250px #eee,
+        40px 80px #eee, 440px 380px #fff, 100px 320px #ddd, 1000px 80px #fff,
+        280px 240px #fff, 160px 160px #eee, 400px 400px #fff, 1100px 150px #ddd,
+        90px 50px #ddd, 370px 280px #fff, 130px 290px #eee, 1200px 350px #fff,
+        320px 380px #fff, 70px 140px #ddd, 460px 200px #fff, 1300px 200px #eee,
+        260px 320px #eee, 190px 240px #fff, 340px 100px #ddd, 150px 600px #fff,
+        110px 360px #fff, 390px 180px #eee, 240px 120px #fff, 500px 550px #ddd,
+        170px 70px #ddd, 410px 340px #fff, 30px 200px #eee, 700px 600px #fff,
+        270px 180px #fff, 120px 80px #ddd, 450px 120px #fff, 200px 650px #eee,
+        600px 300px #ddd, 330px 500px #fff, 780px 450px #eee, 950px 550px #fff,
+        550px 400px #ddd, 1050px 500px #fff, 300px 550px #eee, 650px 150px #ddd,
+        850px 600px #fff, 400px 600px #eee, 1150px 400px #fff, 250px 750px #ddd;
+    animation: twinkleStars 5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.card {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
+    transition: background .3s ease, color .3s ease;
+}
+
+body.dark-mode .card {
+    background: #1c1c1c;
+    color: #eee;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
+}
+
+h1 {
+    margin-top: 0;
+}
+
+.youtube-icon {
+    color: #ff0000;
+    margin-left: 8px;
+}
+
+body.dark-mode .youtube-icon {
+    color: #ff4444;
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.toggle-theme {
+    background: #444;
+    border: none;
+    width: 68px;
+    height: 36px;
+    border-radius: 999px;
+    cursor: pointer;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background .3s ease;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .2);
+}
+
+.toggle-theme:hover {
+    background: #666;
+}
+
+.toggle-theme .toggle-thumb {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff, #f0f0f0 45%, #d8d8d8 100%);
+    left: 4px;
+    top: 4px;
+    transition: left .25s ease, background .3s ease, transform .25s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toggle-theme .toggle-icon {
+    display: block;
+    font-size: 16px;
+    color: #ffe680;
+}
+
+body.dark-mode .toggle-theme {
+    background: #2a2a2a;
+}
+
+body.dark-mode .toggle-theme .toggle-thumb {
+    left: calc(100% - 32px);
+    background: radial-gradient(circle at 40% 40%, #444, #222 55%, #111 100%);
+}
+
+body.dark-mode .toggle-theme .toggle-icon {
+    color: #fff;
+}
+
+
+
+.theme-switcher {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+input[type="url"] {
+    width: 100%;
+    height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 0;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+body.dark-mode input[type="url"] {
+    background: #2a2a2a;
+    border-color: #444;
+    color: #eee;
+}
+
+.url-input-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.url-input-group input[type="url"] {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.download-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 20%;
+    background: #0c7ffc;
+    color: #fff;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    transition: background .3s ease, transform .2s ease;
+}
+
+.download-btn:hover {
+    background: #0056d6;
+    transform: scale(1.05);
+}
+
+.download-btn:active {
+    transform: scale(0.95);
+}
+
+body.dark-mode .download-btn {
+    background: #1a90ff;
+}
+
+body.dark-mode .download-btn:hover {
+    background: #0c7ffc;
+}
+
+.download-icon {
+    display: block;
+}
+
+.message {
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.success {
+    background: #e6ffed;
+    border: 1px solid #7fefaa;
+    color: #1a7f2d;
+}
+
+.error {
+    background: #ffe6e6;
+    border: 1px solid #ef7a7a;
+    color: #8a1212;
+}
+
+body.dark-mode .success {
+    background: #234f2f;
+    border-color: #4c9f6c;
+    color: #d9f0d8;
+}
+
+body.dark-mode .error {
+    background: #4b1818;
+    border-color: #9b4f4f;
+    color: #ffd3d3;
+}
+
+.help {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+body.dark-mode .help {
+    color: #ccc;
+}
+
+.hidden {
+    display: none;
+}
+
+.progress-container {
+    margin: 20px 0;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: #e7e7e7;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0c7ffc, #36a8ff);
+    transition: width .4s ease;
+}
+
+body.dark-mode .progress-bar {
+    background: #303030;
+}
+
+body.dark-mode .progress-fill {
+    background: linear-gradient(90deg, #6bb9ff, #8accff);
+}
+
+.download-history table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.download-history th,
+.download-history td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.download-history td {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+body.dark-mode .download-history th,
+body.dark-mode .download-history td {
+    border-bottom: 1px solid #333;
+}
+
+/* Animações */
+@keyframes oceanWave {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes galaxyPulse {
+    0% {
+        background-position: 0% 0%;
+        opacity: 0.9;
+    }
+    50% {
+        background-position: 100% 100%;
+        opacity: 1;
+    }
+    100% {
+        background-position: 0% 0%;
+        opacity: 0.9;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes shine {
+    0%, 100% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes twinkleStars {
+    0%, 100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.card {
+    position: relative;
+    z-index: 1;
+}
+
+/* Responsividade - Tablets e telas médias */
+@media (max-width: 768px) {
+    body {
+        padding: 16px;
+    }
+
+    .card {
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .top-bar {
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+    }
+
+    .url-input-group {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .url-input-group input[type="url"] {
+        margin-bottom: 0;
+    }
+
+    .download-btn {
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    .download-history table {
+        font-size: 0.9rem;
+    }
+
+    .download-history th,
+    .download-history td {
+        padding: 8px;
+    }
+
+    .theme-switcher {
+        bottom: 16px;
+        right: 16px;
+    }
+}
+
+/* Responsividade - Mobile */
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 16px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+    }
+
+    h1 {
+        font-size: 1.25rem;
+        margin-bottom: 16px;
+    }
+
+    label {
+        font-size: 0.95rem;
+    }
+
+    input[type="url"] {
+        height: 40px;
+        padding: 8px 10px;
+        font-size: 16px;
+    }
+
+    .url-input-group {
+        gap: 10px;
+    }
+
+    .download-btn {
+        width: 100%;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .progress-bar {
+        height: 10px;
+    }
+
+    .download-history {
+        overflow-x: auto;
+    }
+
+    .download-history table {
+        font-size: 0.85rem;
+        min-width: 100%;
+    }
+
+    .download-history th,
+    .download-history td {
+        padding: 6px;
+    }
+
+    .message {
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+
+    .help {
+        font-size: 0.9rem;
+    }
+
+    .toggle-theme {
+        width: 60px;
+        height: 32px;
+    }
+
+    .toggle-theme .toggle-thumb {
+        width: 24px;
+        height: 24px;
+    }
+
+    .toggle-theme .toggle-icon {
+        font-size: 14px;
+    }
+
+    .theme-switcher {
+        bottom: 12px;
+        right: 12px;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 360px) {
+    body {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 1.1rem;
+    }
+
+    input[type="url"] {
+        height: 38px;
+        padding: 6px 10px;
+        font-size: 15px;
+    }
+
+    .download-btn {
+        height: 38px;
+        font-size: 16px;
+    }
+
+    .download-history th,
+    .download-history td {
+        padding: 5px;
+        font-size: 0.75rem;
+    }
+}
