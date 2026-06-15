@@ -19,7 +19,13 @@ function setTheme(isDark) {
 function updateToggleIcon(isDark) {
     const icon = themeToggle.querySelector('.toggle-icon');
     if (!icon) return;
-    icon.textContent = isDark ? '🌙' : '☀';
+    if (isDark) {
+        icon.classList.remove('bi-sun-fill');
+        icon.classList.add('bi-moon-fill');
+    } else {
+        icon.classList.remove('bi-moon-fill');
+        icon.classList.add('bi-sun-fill');
+    }
 }
 
 function playSuccessSound() {
