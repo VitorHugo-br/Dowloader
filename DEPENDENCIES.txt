@@ -1,0 +1,87 @@
+================================================================================
+DEPENDÊNCIAS DO PROJETO - YouTube Downloader com Django
+================================================================================
+
+DEPENDÊNCIAS PYTHON (requirements.txt):
+================================================================================
+
+Django==6.0.6
+yt-dlp>=2024.01.01
+
+
+DEPENDÊNCIAS DO SISTEMA:
+================================================================================
+
+1. Python 3.8+ (recomendado 3.10+)
+   - Download: https://www.python.org/downloads/
+
+2. FFmpeg
+   - Download: https://ffmpeg.org/download.html
+   - Para Windows recomenda-se:
+     * ffmpegio: https://github.com/jonycheung/ffmpeg-downloader
+     * ou baixar manualmente e adicionar ao PATH
+
+3. Git (opcional, para controle de versão)
+   - Download: https://git-scm.com/download/win
+
+
+INSTRUÇÕES DE INSTALAÇÃO:
+================================================================================
+
+1. Crie e ative um ambiente virtual:
+   
+   Windows (PowerShell):
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   
+   Windows (CMD):
+   python -m venv .venv
+   .venv\Scripts\activate.bat
+   
+   Linux/Mac:
+   python3 -m venv .venv
+   source .venv/bin/activate
+
+2. Instale as dependências Python:
+   
+   pip install -r requirements.txt
+   
+   Ou instale manualmente:
+   
+   pip install Django==6.0.6
+   pip install yt-dlp
+
+3. Configure o FFmpeg:
+   
+   - Se tiver ffmpegio instalado, o caminho está em:
+     C:\Users\{seu_usuario}\AppData\Local\ffmpegio\ffmpeg-downloader\ffmpeg\bin
+   
+   - Se instalar manualmente, adicione o diretório do FFmpeg ao PATH do Windows
+
+4. Crie as migrações do banco de dados:
+   
+   python manage.py migrate
+
+5. Execute o servidor:
+   
+   python manage.py runserver
+
+
+INFORMAÇÕES ADICIONAIS:
+================================================================================
+
+- Banco de dados: SQLite (db.sqlite3) - já vem incluído
+- Framework web: Django 6.0.6
+- Downloader: yt-dlp (fork mantido do youtube-dl)
+- Formato de áudio: MP3 320kbps
+- Python necessário: 3.8 ou superior
+
+VERSÕES TESTADAS:
+================================================================================
+
+- Python: 3.10.x, 3.11.x, 3.12.x
+- Django: 6.0.6
+- yt-dlp: versões recentes (2024.01.01+)
+- FFmpeg: 6.0+
+
+================================================================================
