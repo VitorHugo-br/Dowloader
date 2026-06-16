@@ -24,3 +24,22 @@ class DownloadRecord(models.Model):
 
     def __str__(self):
         return f'{self.url} ({self.status})'
+
+
+class DownloadSettings(models.Model):
+    """Configurações globais de download"""
+    download_directory = models.TextField('Diretório de download', default=r"D:\MusicasParaAMae")
+    updated_at = models.DateTimeField('Última atualização', auto_now=True)
+
+    class Meta:
+        verbose_name = 'Configuração de Download'
+        verbose_name_plural = 'Configurações de Download'
+
+    def __str__(self):
+        return f'Diretório: {self.download_directory}'
+
+    @classmethod
+    def get_settings(cls):
+        """Retorna a instância única de configurações"""
+        obj, created = cls.objects.get_or_create(pk=1)
+        return obj

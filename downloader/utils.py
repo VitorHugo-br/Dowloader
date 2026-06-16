@@ -5,7 +5,14 @@ import yt_dlp as yt
 
 from .progress import update_progress
 
-DIRETORIO_BASE = r"D:\MusicasParaAMae"
+
+def get_download_directory():
+    """Retorna o diretório de download configurado"""
+    from .models import DownloadSettings
+    settings = DownloadSettings.get_settings()
+    return settings.download_directory
+
+
 FFMPEG_LOCATION = r"C:\Users\vitor\AppData\Local\ffmpegio\ffmpeg-downloader\ffmpeg\bin"
 
 
@@ -36,7 +43,8 @@ def organizar_musica(caminho_mp3_local):
         banda = 'Outros'
 
     pasta_camel = transformar_em_camel_case(banda)
-    caminho_pasta_final = os.path.join(DIRETORIO_BASE, pasta_camel)
+    diretorio_base = get_download_directory()
+    caminho_pasta_final = os.path.join(diretorio_base, pasta_camel)
     os.makedirs(caminho_pasta_final, exist_ok=True)
 
     caminho_final_completo = os.path.join(caminho_pasta_final, nome_arquivo_limpo)
@@ -45,7 +53,7 @@ def organizar_musica(caminho_mp3_local):
 
 
 def baixar_e_organizar(url_musica, task_id=None):
-    if not url_musica or 'youtube' not in url_musica.lower():
+    if not url_musica or ('youtube' not in url_musica.lower() and 'youtu.be' not in url_musica.lower()):
         raise ValueError('URL inválida. Por favor, insira uma URL do YouTube.')
 
     def progress_hook(info):

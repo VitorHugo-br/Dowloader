@@ -151,6 +151,402 @@ body.dark-mode .toggle-theme .toggle-icon {
     bottom: 20px;
     right: 20px;
     z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.settings-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+    color: #fff;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+    transition: all .3s ease;
+}
+
+.settings-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+}
+
+.settings-btn:active {
+    transform: scale(0.95);
+}
+
+body.dark-mode .settings-btn {
+    background: linear-gradient(135deg, #ff8a7f, #ff5252);
+    box-shadow: 0 4px 12px rgba(255, 82, 82, 0.5);
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 90%;
+    transform: scale(0.95);
+    transition: transform .3s ease;
+}
+
+.modal-overlay.active .modal {
+    transform: scale(1);
+}
+
+body.dark-mode .modal {
+    background: #1c1c1c;
+    color: #eee;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    font-size: 24px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.modal-body {
+    margin-bottom: 24px;
+}
+
+.directory-display {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0;
+    word-break: break-all;
+    font-size: 14px;
+}
+
+body.dark-mode .directory-display {
+    background: #2a2a2a;
+    border-color: #444;
+}
+
+.modal-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #555;
+    margin: 0 0 6px 0;
+}
+
+body.dark-mode .modal-label {
+    color: #aaa;
+}
+
+/* Path text input */
+.path-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color .2s ease;
+    background: #fff;
+}
+
+.path-input-wrapper:focus-within {
+    border-color: #0c7ffc;
+    box-shadow: 0 0 0 3px rgba(12, 127, 252, 0.12);
+}
+
+body.dark-mode .path-input-wrapper {
+    background: #2a2a2a;
+    border-color: #444;
+}
+
+body.dark-mode .path-input-wrapper:focus-within {
+    border-color: #1a90ff;
+    box-shadow: 0 0 0 3px rgba(26, 144, 255, 0.15);
+}
+
+.path-input-icon {
+    padding: 0 10px;
+    color: #888;
+    font-size: 17px;
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+body.dark-mode .path-input-icon {
+    color: #666;
+}
+
+.path-text-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    height: 44px;
+    font-size: 14px;
+    background: transparent;
+    color: #333;
+    font-family: 'Consolas', 'Courier New', monospace;
+    padding: 0;
+    min-width: 0;
+}
+
+body.dark-mode .path-text-input {
+    color: #eee;
+}
+
+.path-text-input::placeholder {
+    color: #bbb;
+    font-family: Arial, sans-serif;
+}
+
+body.dark-mode .path-text-input::placeholder {
+    color: #555;
+}
+
+.path-validate-btn {
+    height: 44px;
+    padding: 0 14px;
+    background: #f0f0f0;
+    border: none;
+    border-left: 1.5px solid #ccc;
+    cursor: pointer;
+    color: #555;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .2s ease, color .2s ease;
+    flex-shrink: 0;
+}
+
+.path-validate-btn:hover {
+    background: #0c7ffc;
+    color: #fff;
+    border-left-color: #0c7ffc;
+}
+
+.path-validate-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+body.dark-mode .path-validate-btn {
+    background: #333;
+    border-left-color: #444;
+    color: #aaa;
+}
+
+body.dark-mode .path-validate-btn:hover {
+    background: #1a90ff;
+    color: #fff;
+}
+
+/* Validation message */
+.path-validation-msg {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.path-validation-msg.hidden {
+    display: none;
+}
+
+.path-validation-msg.success {
+    background: #e6ffed;
+    border: 1px solid #7fefaa;
+    color: #1a7f2d;
+}
+
+.path-validation-msg.error {
+    background: #ffe6e6;
+    border: 1px solid #ef7a7a;
+    color: #8a1212;
+}
+
+.path-validation-msg.loading {
+    background: #f0f4ff;
+    border: 1px solid #b3c6ff;
+    color: #3366cc;
+}
+
+body.dark-mode .path-validation-msg.success {
+    background: #234f2f;
+    border-color: #4c9f6c;
+    color: #d9f0d8;
+}
+
+body.dark-mode .path-validation-msg.error {
+    background: #4b1818;
+    border-color: #9b4f4f;
+    color: #ffd3d3;
+}
+
+body.dark-mode .path-validation-msg.loading {
+    background: #1a2540;
+    border-color: #3355aa;
+    color: #99b3ff;
+}
+
+/* Suggestion chips */
+.path-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.path-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #f0f4ff;
+    border: 1.5px solid #c5d4f7;
+    border-radius: 999px;
+    color: #2255cc;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .2s ease;
+    white-space: nowrap;
+}
+
+.path-chip:hover {
+    background: #dce8ff;
+    border-color: #0c7ffc;
+    color: #0c7ffc;
+}
+
+.path-chip.active {
+    background: #0c7ffc;
+    border-color: #0c7ffc;
+    color: #fff;
+}
+
+body.dark-mode .path-chip {
+    background: #1a2540;
+    border-color: #2a3f6f;
+    color: #6699ff;
+}
+
+body.dark-mode .path-chip:hover {
+    background: #1e3060;
+    border-color: #1a90ff;
+    color: #99bbff;
+}
+
+body.dark-mode .path-chip.active {
+    background: #1a90ff;
+    border-color: #1a90ff;
+    color: #fff;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all .3s ease;
+}
+
+.btn-primary {
+    background: #0c7ffc;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #0056d6;
+}
+
+.btn-secondary {
+    background: #e7e7e7;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #d0d0d0;
+}
+
+body.dark-mode .btn-primary {
+    background: #1a90ff;
+}
+
+body.dark-mode .btn-primary:hover {
+    background: #0c7ffc;
+}
+
+body.dark-mode .btn-secondary {
+    background: #333;
+    color: #eee;
+}
+
+body.dark-mode .btn-secondary:hover {
+    background: #444;
+}
+
+.selected-path {
+    background: #e6ffed;
+    border: 1px solid #7fefaa;
+    color: #1a7f2d;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 12px 0;
+    display: none;
+}
+
+.selected-path.show {
+    display: block;
+}
+
+body.dark-mode .selected-path {
+    background: #234f2f;
+    border-color: #4c9f6c;
+    color: #d9f0d8;
 }
 
 label {
@@ -349,17 +745,36 @@ body.dark-mode .progress-fill {
     background: linear-gradient(90deg, #6bb9ff, #8accff);
 }
 
+.download-history {
+    overflow-x: auto;
+}
+
 .download-history table {
     width: 100%;
+    min-width: 480px;
     border-collapse: collapse;
     margin-top: 12px;
+    table-layout: fixed;
 }
+
+/* Column widths */
+.download-history th:nth-child(1),
+.download-history td:nth-child(1) { width: 140px; }
+.download-history th:nth-child(2),
+.download-history td:nth-child(2) { width: 30%; }
+.download-history th:nth-child(3),
+.download-history td:nth-child(3) { width: 90px; }
+.download-history th:nth-child(4),
+.download-history td:nth-child(4) { width: auto; }
 
 .download-history th,
 .download-history td {
     text-align: left;
     padding: 10px;
     border-bottom: 1px solid #ddd;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .download-history td {
