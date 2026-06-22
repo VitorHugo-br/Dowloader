@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-jc-biuqy2=hic(4$591_(fo(**bkx@-z+vy)if2)mpq36c$6ai
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
