@@ -16,6 +16,7 @@ const currentDirectoryDisplay = document.getElementById('current-directory');
 const modalCancel = document.getElementById('modal-cancel');
 const modalSave = document.getElementById('modal-save');
 const pathSuggestions = document.getElementById('path-suggestions');
+const formatSelect = document.getElementById('format-select');
 
 let validatedDirectory = null;
 
@@ -76,6 +77,7 @@ let toastTimeout = null;
 function setResult(message, isError = false, autoHide = true) {
     downloadResult.classList.remove('hidden');
     downloadResult.textContent = message;
+    console.log(message);
     downloadResult.classList.toggle('error', isError);
     downloadResult.classList.toggle('success', !isError);
 
@@ -110,7 +112,7 @@ async function pollProgress(taskId) {
             finished = data.finished;
             if (finished) {
                 if (data.success) {
-                    setResult('Download finalizado com sucesso!', false);
+                    setResult(data.message || 'Download finalizado com sucesso!', false);
                     playSuccessSound();
                     urlInput.value = '';
                     setTimeout(() => {
@@ -317,6 +319,17 @@ themeToggle.addEventListener('click', () => {
 const savedTheme = localStorage.getItem('downloadTheme');
 setTheme(savedTheme === 'dark');
 
+const savedFormat = localStorage.getItem('downloadFormat');
+if (savedFormat && formatSelect) {
+    formatSelect.value = savedFormat;
+}
+
+if (formatSelect) {
+    formatSelect.addEventListener('change', () => {
+        localStorage.setItem('downloadFormat', formatSelect.value);
+    });
+}
+
 if (downloadForm) {
     downloadForm.addEventListener('submit', async event => {
         event.preventDefault();
@@ -331,6 +344,9 @@ if (downloadForm) {
         const csrfToken = getCookie('csrftoken');
         const formData = new URLSearchParams();
         formData.append('url', url);
+        if (formatSelect) {
+            formData.append('format', formatSelect.value);
+        }
 
         downloadForm.querySelector('button[type="submit"]').disabled = true;
         setProgress(0, 'Enviando pedido de download...');

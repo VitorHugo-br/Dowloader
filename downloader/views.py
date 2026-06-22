@@ -7,7 +7,7 @@ from django.views.decorators.http import require_POST, require_http_methods
 
 from .models import DownloadRecord, DownloadSettings
 from .progress import create_task, get_progress, update_progress
-from .utils import baixar_e_organizar
+from .utils import baixar_e_organizar, VIDEO_FORMATS, AUDIO_FORMATS, DEFAULT_FORMAT
 
 
 def home(request):
@@ -19,16 +19,16 @@ def home(request):
     return render(request, 'downloader/home.html', context)
 
 
-def _download_thread(url, task_id, record_id):
+def _download_thread(url, task_id, record_id, formato):
     try:
-        caminho_final = baixar_e_organizar(url, task_id=task_id)
+        caminho_final = baixar_e_organizar(url, task_id=task_id, formato=formato)
         record = DownloadRecord.objects.get(id=record_id)
         record.title = os.path.basename(caminho_final)
         record.final_path = caminho_final
         record.status = DownloadRecord.STATUS_SUCCESS
         record.error_message = ''
         record.save()
-        update_progress(task_id, percent=100, status='finished', message='Download concluído.', finished=True, success=True)
+        update_progress(task_id, percent=100, status='finished', message=f'Download em {formato.upper()} concluído.', finished=True, success=True)
     except Exception as e:
         record = DownloadRecord.objects.get(id=record_id)
         record.status = DownloadRecord.STATUS_ERROR
@@ -40,12 +40,17 @@ def _download_thread(url, task_id, record_id):
 @require_POST
 def start_download(request):
     url = request.POST.get('url', '').strip()
+    formato = request.POST.get('format', DEFAULT_FORMAT).strip().lower()
+
     if not url:
         return JsonResponse({'error': 'URL não informada.'}, status=400)
 
+    if formato not in (*VIDEO_FORMATS, *AUDIO_FORMATS):
+        return JsonResponse({'error': f'Formato "{formato}" não é suportado.'}, status=400)
+
     task_id = create_task()
     record = DownloadRecord.objects.create(url=url, status=DownloadRecord.STATUS_PENDING)
-    thread = threading.Thread(target=_download_thread, args=(url, task_id, record.id), daemon=True)
+    thread = threading.Thread(target=_download_thread, args=(url, task_id, record.id, formato), daemon=True)
     thread.start()
 
     return JsonResponse({'task_id': task_id})
